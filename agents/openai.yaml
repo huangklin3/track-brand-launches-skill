@@ -1,0 +1,7 @@
+interface:
+  display_name: "Track Brand Launches"
+  short_description: "Track launches and brand activities"
+  default_prompt: "Use $track-brand-launches to record separate product launch and activity tables from official Weibo posts published in a date range."
+
+policy:
+  allow_implicit_invocation: true
