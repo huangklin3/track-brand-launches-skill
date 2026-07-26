@@ -16,8 +16,8 @@ Use this exact column order:
 - `Product Name`: product, series, set, or campaign item name.
 - `是否联名款`: `是`, `否`, or `不确定`.
 - `联名款的原型产品`: non-collaboration base product/model/silhouette, such as `Vans LX Authentic 44`. If only part is confirmed, write only the confirmed part. Do not write filler phrases such as `具体基底型号未确认`; leave blank when no base product is identifiable.
-- `新品发布的渠道`: the official media account name that first published the launch information, such as the brand official Weibo account name.
-- `新品发布的链接`: the specific official media post URL used as launch evidence. Do not put the account homepage URL here.
+- `新品发布的渠道`: the official media account name that first published the launch information, such as the brand official Weibo or Xiaohongshu account name.
+- `新品发布的链接`: the specific official media post/note URL used as launch evidence. Do not put the account homepage URL here.
 - `电商平台是否上架`: `是`, `否`, or blank when unknown/not checked/platform-blocked.
 - `电商链接`: exact e-commerce product/listing URL when available; do not put a generic shop homepage.
 - `置信度`: `high`, `medium`, or `low`.
@@ -37,7 +37,7 @@ Use this exact column order:
 - `活动名称`: the concrete activity name written in the post. If no formal name exists, use the shortest event phrase from the post.
 - `活动内容`: copy the complete activity post copy directly. Do not rewrite, summarize, or truncate it.
 - `活动类型`: default to 新店开业, 代言人, 快闪, 展览, 赛事, 社群活动, or 线上活动. Use a concise custom type with `（存疑）` when the activity seems relevant but does not fit these labels.
-- `活动发布的链接`: the specific official activity post URL. Do not put the account homepage URL here.
+- `活动发布的链接`: the specific official activity post/note URL. Do not put the account homepage URL here.
 - `城市`: city stated in the post; leave blank if online-only, national, or not stated.
 
 Activity table rows must be limited to activity announcement/start/recruitment posts. For 赛事, 社群活动, 快闪, 展览, and 线上活动, exclude recap/process/result/photo posts and keep only one announcement/recruitment/start post per activity. 明星同款 and 代言人上身 posts are not activities.

@@ -2,33 +2,43 @@
 
 ## Source Priority
 
+Use the brand's configured primary platform from `references/brand-routing.md` before applying source priority. The primary platform is Weibo for some brands and Xiaohongshu for others.
+
 Use this priority when sources conflict:
 
-1. Brand official Weibo account post with explicit launch language.
+1. Brand official account post/note on the configured primary platform with explicit launch language.
 2. Brand official site, official store, or official marketplace page.
-3. Earlier posts from the same brand official account.
-4. Xiaohongshu posts from brand, KOL, KOC, or consumers.
-5. E-commerce listing dates and consumer review dates.
+3. Earlier posts/notes from the same brand official account on the primary platform.
+4. Brand official account post/note on the secondary platform.
+5. Xiaohongshu or Weibo posts from KOL, KOC, or consumers.
+6. E-commerce listing dates and consumer review dates.
 
-Treat Xiaohongshu and e-commerce evidence as corroboration or disproof. Do not use them alone to declare a product an official launch unless the user explicitly accepts looser evidence.
+Treat secondary-platform, KOL/KOC, consumer, and e-commerce evidence as corroboration or disproof. Do not use them alone to declare a product an official launch unless the user explicitly accepts looser evidence.
+
+Filter product launches to the configured product-category scope. Exclude out-of-scope shoes, apparel, bags, accessories, or styling posts unless the user explicitly expands the scope for that run.
+
+Apply brand-specific account and classification notes from `references/brand-routing.md` before using generic weak-signal rules.
 
 ## Platform Access And Coverage Gaps
 
-First try collection through a logged-in social-media browser session unless the conversation context shows the user has already refused login for this task. If login is needed and has not been refused, ask once for the user to log in to the target platform in Chrome or the selected browser and confirm readiness. If the user refuses, says to skip login, or has already refused login, skip further login prompts for that task and proceed with public aggregation/search.
+First try collection through a logged-in browser session on the configured primary platform unless the conversation context shows the user has already refused login for this task. For Xiaohongshu-primary brands, use `references/xhs-visible-browser-mode.md` and keep collection to visible browser actions. If login is needed and has not been refused, ask once for the user to log in to the target platform in Chrome or the selected browser and confirm readiness. If the user refuses, says to skip login, or has already refused login, skip further login prompts for that task and proceed with public aggregation/search.
 
-Use `sina.cn/media/{uid}` and similar aggregation pages only as initial seed lists. Never treat them as full official timelines or as proof that missing dates had no posts.
+Use `sina.cn/media/{uid}` and similar aggregation pages only as initial seed lists for Weibo. Never treat them as full official timelines or as proof that missing dates had no posts. For Xiaohongshu, use visible official account notes and search-result pages as seed lists; do not treat search ranking or visible note cards as complete account coverage.
 
-Prefer browser-visible pages, specific post pages, and public search/index results over unofficial direct API requests. Use Weibo mobile/API requests only as a one-shot fallback when they are necessary to fill a concrete coverage gap.
+For Xiaohongshu-primary brands, collect all visible official note links/cards in the requested date window before classification. If note links exist and XHS-Downloader or a normalized external parser is available, parse those links and classify from parsed full text and publish dates. Card titles, account-page snippets, and note ID timestamps are seed metadata only; they cannot support a final "no launch/no activity" conclusion when full-text parsing was available but skipped.
+
+Prefer browser-visible pages, specific post pages, and public search/index results over unofficial direct API requests. Use Weibo mobile/API requests only as a one-shot fallback when they are necessary to fill a concrete coverage gap. Do not use Xiaohongshu Cookie/API/signature/proxy tools inside this skill; consume their user-provided exports only when the user supplies files or links.
 
 Treat any of these as a terminal block for the same access path in the current session:
 
 - Weibo `432`
+- Xiaohongshu login wall or anti-bot page
 - captcha
 - login wall
 - rate limit
 - repeated empty/error response from the same endpoint
 
-After one terminal block, stop retrying the same API/access path. Do not keep changing user agents, referers, or request headers. Do not repeatedly request approval to retry the same blocked API. Continue with available public-index/browser-visible evidence.
+After one terminal block, stop retrying the same API/access path or visible-browser path. Do not keep changing user agents, referers, or request headers. Do not repeatedly request approval to retry the same blocked API. Continue with available public-index/browser-visible evidence, screenshots, copied text, candidate links, or user-provided export files.
 
 Record missing dates and blocked platform paths as coverage gaps rather than conclusions. Use concise wording such as: `覆盖缺口：7.18-7.19 未能通过公开索引/可见页面全量确认，可能存在漏收。`
 
@@ -42,6 +52,7 @@ Use queries combining:
 - Chinese and English brand aliases, when known or discoverable
 - each individual date in the tracking period
 - launch keywords
+- primary platform terms when useful, such as 小红书, XHS, 笔记, 微博, or Weibo
 
 Required launch keywords include at least:
 
@@ -57,7 +68,11 @@ Required launch keywords include at least:
 
 Execute at least one public search for each date in the tracking period. If a discovered official single post was not found in the logged-in or aggregation seed list, add it to the candidate pool and classify it using the same launch/activity rules before final output.
 
+For Xiaohongshu-primary brands, at least one daily backfill search should target Xiaohongshu-visible results or include 小红书/XHS in the query when direct Xiaohongshu search is blocked.
+
 If a date, alias, keyword path, platform path, or search engine path cannot be checked, mention it in coverage gaps. Do not silently omit the reverse-search step.
+
+If reverse backfill discovers additional Xiaohongshu official note links inside the date window, add them to the same link pool and parse them before final classification whenever the parser path is available.
 
 ## Result Separation
 
@@ -102,9 +117,11 @@ Classify as medium confidence until corroborated:
 - A teaser, countdown, or live-stream post that might precede launch.
 - Official product-promotion posts centered on the product itself, even without explicit 全新/上新/发售 wording, when they include concrete product name, series, SKU/item code, product-focused visuals, selling points, or purchase-oriented wording.
 
+For strict product-promotion brands listed in `references/brand-routing.md`, do not use the generic product-promotion rule by itself. Ordinary product introductions or recommendations should be excluded unless they include relatively explicit launch/new-product wording, or unless in-account Xiaohongshu fuzzy search suggests the product is appearing for the first time.
+
 Do not use the product-promotion medium-confidence rule when the post is explicitly framed as celebrity/ambassador wearing content, such as 明星同款, 上身, 上脚, 身着, 穿着, 佩戴, or similar wording. Keep those excluded unless the post also has explicit launch/new-product wording.
 
-For weak signals, search earlier official Weibo posts and external platforms before deciding.
+For weak signals, search earlier official posts on the configured primary platform and relevant secondary platforms before deciding.
 
 ## Exclusion And Downgrade Signals
 
@@ -120,7 +137,7 @@ If the user did not say new colorways count, label same-product new colorways as
 
 ## Date Precedence
 
-The user's requested date range is the official Weibo post publication window. It is not a launch-date filter. Include launch candidates announced by in-range posts even when the launch, preorder, or on-sale date is after the requested range.
+The user's requested date range is the official media post publication window. It is not a launch-date filter. Include launch candidates announced by in-range posts even when the launch, preorder, or on-sale date is after the requested range.
 
 Choose `launch_date` using this order:
 

@@ -64,7 +64,7 @@ def write_csv(path: Path, headers: list[str], row: dict[str, str], include_row: 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Create CSV templates for official-Weibo launch and activity research."
+        description="Create CSV templates for official-media launch and activity research."
     )
     parser.add_argument("output", help="Path to the CSV file to create, or output prefix with --kind both.")
     parser.add_argument(
@@ -78,7 +78,7 @@ def main() -> int:
     parser.add_argument(
         "--date-range",
         default="",
-        help="Official Weibo post-publication date range to prefill.",
+        help="Official media post-publication date range to prefill.",
     )
     args = parser.parse_args()
 
